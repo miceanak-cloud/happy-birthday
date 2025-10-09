@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern Birthday Celebration — Fixed</title>
+
+  <!-- icons & font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#6366f1; --primary-dark:#4f46e5; --secondary:#ec4899;
+      --accent:#f59e0b; --text:#1e293b; --text-light:#64748b;
+      --bg:#f8fafc; --card-bg:rgba(255,255,255,0.85); --glass:rgba(255,255,255,0.22);
+      --shadow:0 8px 32px rgba(0,0,0,0.08); --radius:14px;
+    }
+    .dark-mode{
+      --primary:#818cf8; --primary-dark:#6366f1; --secondary:#f472b6;
+      --accent:#fbbf24; --text:#eef2ff; --text-light:#cbd5e1;
+      --bg:#071124; --card-bg:rgba(10,18,33,0.6); --glass:rgba(10,18,33,0.36);
+      --shadow:0 10px 40px rgba(0,0,0,0.45);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    html,body{height:100%}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      transition:background .35s ease,color .35s ease;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:22px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;
+    }
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary);font-size:20px}
+    .nav-links{display:flex;gap:12px}
+    .nav-link{
+      color:var(--text);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;
+      transition:all .22s ease;display:inline-flex;align-items:center;gap:8px;
+      background:transparent;border:1px solid transparent;
+    }
+    .nav-link:hover{transform:translateY(-3px);background:var(--glass)}
+    .nav-link.active{background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); color:var(--primary)}
+
+    .theme-toggle{
+      width:48px;height:48px;border-radius:50%;border:0;background:var(--glass);display:grid;place-items:center;
+      cursor:pointer;font-size:18px;color:var(--text);backdrop-filter:blur(6px);
+      transition:transform .25s ease,background .25s ease;
+    }
+    .theme-toggle:active{transform:scale(.98)}
+
+    /* pages */
+    .page{display:none;min-height:72vh;padding:28px 0;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+    .page.active{display:block;opacity:1;transform:none}
+
+    .hero{display:flex;gap:28px;align-items:center;justify-content:space-between;margin-top:26px}
+    .hero-content{flex:1}
+    .hero h1{font-size:2.6rem;line-height:1.03;font-weight:800;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent}
+    .hero p{color:var(--text-light);margin:14px 0 22px;max-width:540px}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;
+      font-weight:700;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;box-shadow:0 8px 25px rgba(99,102,241,0.18)}
+    .btn.secondary{background:transparent;color:var(--primary);border:2px solid rgba(99,102,241,0.14);box-shadow:none}
+    .btn.small{padding:8px 12px;font-size:.95rem}
+
+    /* floating elements */
+    .hero-visual{width:420px;max-width:42vw;min-width:240px;display:flex;justify-content:center;align-items:center;position:relative}
+    .floating-elements{width:360px;height:360px;position:relative}
+    .floating-card{
+      position:absolute;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);
+      background:var(--card-bg);backdrop-filter:blur(8px);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;
+      gap:8px;width:120px;text-align:center;font-weight:600;
+      animation:float 6s ease-in-out infinite;
+    }
+    .floating-card i{font-size:22px;color:var(--primary)}
+    .floating-card:nth-child(1){top:12%;left:6%;animation-delay:0s}
+    .floating-card:nth-child(2){top:48%;right:6%;width:140px;animation-delay:1.6s}
+    .floating-card:nth-child(3){bottom:6%;left:22%;width:130px;animation-delay:3.2s}
+    @keyframes float{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-18px) rotate(4deg)}100%{transform:translateY(0) rotate(0deg)}}
+
+    /* birthday visuals */
+    .page-title{font-size:2.2rem;font-weight:800;margin-bottom:18px;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent}
+    .cake-container{position:relative;width:240px;height:240px;margin:0 auto 18px}
+    .cake{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;width:170px;height:90px;border-radius:12px 12px 6px 6px;background:linear-gradient(135deg,#ff8a65,#ff7043);box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+    .candle{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;width:12px;height:44px;border-radius:6px;background:linear-gradient(135deg,#4caf50,#2e7d32)}
+    .flame{position:absolute;left:50%;transform:translateX(-50%);bottom:154px;width:18px;height:26px;border-radius:50% 50% 30% 30%;background:linear-gradient(135deg,#ffeb3b,#ff9800);box-shadow:0 0 18px #ff9800;animation:flicker .48s infinite alternate}
+    @keyframes flicker{0%{transform:translateX(-50%) scale(1)}100%{transform:translateX(-50%) scale(1.07)}}
+
+    .message-card{background:var(--card-bg);backdrop-filter:blur(8px);padding:22px;border-radius:12px;box-shadow:var(--shadow);color:var(--text-light);max-width:780px;margin:16px auto}
+
+    /* gift box */
+    .gift-wrap{display:flex;justify-content:center;margin:20px 0}
+    .gift{position:relative;width:160px;height:160px;background:linear-gradient(135deg,#ff6f61,#ff4d4d);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,0.24);display:grid;place-items:center;cursor:pointer;overflow:visible;transform-origin:center;transition:transform .35s ease}
+    .gift .lid{position:absolute;top:-12px;left:0;right:0;height:42px;background:linear-gradient(135deg,#ff9a9e,#ff6f61);border-radius:10px 10px 6px 6px;transform-origin:center bottom;transition:transform .45s cubic-bezier(.22,.9,.33,1)}
+    .gift .bow{position:absolute;top:-2px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center}
+    .bow span{display:block;width:36px;height:22px;border-radius:6px;background:linear-gradient(135deg,#fff5,#ffffff3b);transform-origin:center;box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+    .gift.open .lid{transform:translateY(-36px) rotateX(-30deg)}
+    .gift .present-body{color:white;font-weight:800;z-index:2;pointer-events:none}
+
+    /* sparkles + hearts */
+    .sparkles{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:60}
+    .sparkle{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0;transform:scale(.2);filter:drop-shadow(0 6px 14px rgba(0,0,0,0.18))}
+    .heart{position:absolute;width:36px;height:36px;background:linear-gradient(135deg,var(--secondary),#be185d);transform:rotate(-45deg);border-radius:50% 50% 0 0;opacity:0;transform-origin:center;filter:drop-shadow(0 8px 30px rgba(236,72,153,0.18))}
+
+    /* heartbeat (love page) */
+    .heart-container{width:200px;height:200px;margin:24px auto 18px;position:relative}
+    .big-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-45deg);width:110px;height:110px;background:linear-gradient(135deg,var(--secondary),#be185d);border-radius:50% 50% 0 0;box-shadow:0 10px 40px rgba(236,72,153,0.16);animation:heartbeat 1.5s infinite}
+    .big-heart::after{content:"";position:absolute;left:100%;top:0;transform:translate(-50%,0) rotate(90deg);width:110px;height:110px;background:linear-gradient(135deg,var(--secondary),#be185d);border-radius:50% 50% 0 0}
+    @keyframes heartbeat{0%{transform:translate(-50%,-50%) rotate(-45deg) scale(1)}25%{transform:translate(-50%,-50%) rotate(-45deg) scale(1.08)}50%{transform:translate(-50%,-50%) rotate(-45deg) scale(1)}75%{transform:translate(-50%,-50%) rotate(-45deg) scale(1.08)}100%{transform:translate(-50%,-50%) rotate(-45deg) scale(1)}}
+
+    /* balloons & confetti */
+    .floating-balloon{position:fixed;left:10%;width:56px;height:64px;border-radius:50%;z-index:2;opacity:.86;pointer-events:none}
+    .floating-balloon:nth-of-type(1){background:linear-gradient(135deg,#e91e63,#ad1457);left:6%;animation:balloon1 18s linear infinite}
+    .floating-balloon:nth-of-type(2){background:linear-gradient(135deg,#2196f3,#1565c0);left:22%;animation:balloon2 17s linear .5s infinite}
+    .floating-balloon:nth-of-type(3){background:linear-gradient(135deg,#4caf50,#2e7d32);left:36%;animation:balloon3 19s linear 1s infinite}
+    .floating-balloon:nth-of-type(4){background:linear-gradient(135deg,#ff9800,#ef6c00);left:70%;animation:balloon4 16s linear .2s infinite}
+    .floating-balloon:nth-of-type(5){background:linear-gradient(135deg,#9c27b0,#6a1b9a);left:82%;animation:balloon5 21s linear .8s infinite}
+    .floating-balloon:nth-of-type(6){background:linear-gradient(135deg,#00bcd4,#00838f);left:92%;animation:balloon6 22s linear 1.2s infinite}
+    @keyframes balloon1{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-120vh) rotate(360deg)}}
+    @keyframes balloon2{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-120vh) rotate(-300deg)}}
+    @keyframes balloon3{0%{transform:translateY(120vh) rotate(0)}100%{transform:translateY(-100vh) rotate(300deg)}}
+    @keyframes balloon4{0%{transform:translateY(90vh) rotate(0)}100%{transform:translateY(-140vh) rotate(-360deg)}}
+    @keyframes balloon5{0%{transform:translateY(110vh) rotate(0)}100%{transform:translateY(-130vh) rotate(420deg)}}
+    @keyframes balloon6{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-115vh) rotate(-420deg)}}
+
+    .confetti{position:fixed;width:10px;height:10px;z-index:10;pointer-events:none;border-radius:2px;transform:rotate(0deg)}
+    @keyframes confettiFall{0%{transform:translateY(-40vh) rotate(0)}100%{transform:translateY(120vh) rotate(720deg);opacity:0}}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column;text-align:center}
+      .hero-visual{max-width:320px}
+      .page-title{font-size:1.6rem}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- floating balloons (keeps simple DOM elements so CSS animations run smoothly) -->
+  <div class="floating-balloon" aria-hidden="true"></div>
+  <div class="floating-balloon" aria-hidden="true"></div>
+  <div class="floating-balloon" aria-hidden="true"></div>
+  <div class="floating-balloon" aria-hidden="true"></div>
+  <div class="floating-balloon" aria-hidden="true"></div>
+  <div class="floating-balloon" aria-hidden="true"></div>
+
+  <div class="container" role="main">
+    <!-- header -->
+    <header>
+      <div class="logo"><i class="fas fa-birthday-cake"></i> Celebration</div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#" class="nav-link active" data-page="home">Home</a>
+        <a href="#" class="nav-link" data-page="birthday">Birthday</a>
+        <a href="#" class="nav-link" data-page="love">I Love You</a>
+      </nav>
+
+      <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="page active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-content">
+          <h1 id="homeTitle">Celebrate Life's Special Moments</h1>
+          <p>Welcome — open the gift, make a wish, and share a loving message. Small polished animations, responsive layout, and a snappy experience.</p>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn" data-page="birthday"><i class="fas fa-gift"></i> Birthday Wishes</button>
+            <button class="btn secondary" data-page="love"><i class="fas fa-heart"></i> Love Message</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="floating-elements" aria-hidden="true">
+            <div class="floating-card"><i class="fas fa-birthday-cake"></i><span>Celebrate</span></div>
+            <div class="floating-card"><i class="fas fa-heart"></i><span>Love</span></div>
+            <div class="floating-card"><i class="fas fa-gift"></i><span>Gifts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY -->
+    <section id="birthday" class="page" aria-labelledby="birthdayTitle">
+      <h2 id="birthdayTitle" class="page-title">🎂 Happy Birthday!</h2>
+
+      <div class="cake-container" aria-hidden="true">
+        <div class="cake"></div>
+        <div class="candle" role="img" aria-label="candle"></div>
+        <div class="flame" aria-hidden="true"></div>
+      </div>
+
+      <div class="message-card">
+        <p>On your special day, I want you to know how incredibly important you are. Wishing you a day filled with everything you love.</p>
+        <p style="margin-top:8px">You're amazing — have a wonderful birthday!</p>
+      </div>
+
+      <!-- Gift box with animation -->
+      <div class="gift-wrap" aria-hidden="false">
+        <div id="gift" class="gift" role="button" tabindex="0" aria-label="Open gift (click or press enter)">
+          <div class="lid" aria-hidden="true"></div>
+          <div class="bow" aria-hidden="true"><span></span><span></span></div>
+          <div class="present-body">Open Me</div>
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:10px">
+        <button id="openGiftBtn" class="btn small"><i class="fas fa-gift"></i> Open Gift</button>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn secondary" data-page="home"><i class="fas fa-home"></i> Back to Home</button>
+      </div>
+    </section>
+
+    <!-- LOVE -->
+    <section id="love" class="page" aria-labelledby="loveTitle">
+      <h2 id="loveTitle" class="page-title">💖 I Love You So Much 💖</h2>
+
+      <div class="heart-container" aria-hidden="true">
+        <div class="big-heart"></div>
+      </div>
+
+      <div class="message-card">
+        <p>No matter where life takes us, always remember you are cherished and loved beyond measure. I am grateful for you every day.</p>
+      </div>
+
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn" data-page="home"><i class="fas fa-home"></i> Back to Home</button>
+      </div>
+    </section>
+
+    <footer style="text-align:center;padding:20px 0;color:var(--text-light);margin-top:18px">
+      Made with <i class="fas fa-heart" style="color:var(--secondary)"></i> for your special day
+    </footer>
+  </div>
+
+  <script>
+    /***********************
+     * Utilities & Constants
+     ***********************/
+    const MAX_CONFETTI = 40;         // limit for DOM confetti nodes at a time
+    const confettiPool = [];         // track confetti elements for cleanup
+    const body = document.body;
+
+    /***********************
+     * Navigation (fixed)
+     ***********************/
+    function showPage(pageId){
+      // hide all pages
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+      });
+      // show requested
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active');
+        // update nav state (if exists)
+        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+        const navTarget = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+        if (navTarget) navTarget.classList.add('active');
+        // accessibility: focus top heading
+        const heading = target.querySelector('h1, h2, [aria-labelledby]');
+        if (heading) heading.focus?.();
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    }
+
+    document.querySelectorAll('.nav-link').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const page = a.dataset.page;
+        if (page) showPage(page);
+      });
+    });
+
+    // buttons with data-page attribute
+    document.querySelectorAll('[data-page]').forEach(button=>{
+      button.addEventListener('click', e=>{
+        // when it's a nav-link we've already handled; skip duplicates
+        const page = button.dataset.page;
+        if (!page) return;
+        // small delay to allow button ripple if desired
+        showPage(page);
+      });
+    });
+
+    /***********************
+     * Theme Toggle (persist)
+     ***********************/
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(isDark){
+      if (isDark) body.classList.add('dark-mode');
+      else body.classList.remove('dark-mode');
+      themeToggle.querySelector('i').classList.toggle('fa-sun', isDark);
+      themeToggle.querySelector('i').classList.toggle('fa-moon', !isDark);
+      themeToggle.setAttribute('aria-pressed', !!isDark);
+      try { localStorage.setItem('celebrate_dark', isDark ? '1' : '0'); } catch(e){}
+    }
+    // initialize from storage or system preference
+    (function initTheme(){
+      let stored = null;
+      try { stored = localStorage.getItem('celebrate_dark'); } catch(e){}
+      if (stored !== null) {
+        setTheme(stored === '1');
+      } else {
+        // fallback to prefers-color-scheme
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark);
+      }
+    })();
+
+    themeToggle.addEventListener('click', ()=>{
+      const isDark = body.classList.contains('dark-mode');
+      setTheme(!isDark);
+    });
+
+    /***********************
+     * Confetti system (bounded)
+     ***********************/
+    function createConfettiPiece(x){
+      if (confettiPool.length >= MAX_CONFETTI) return null;
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = (x !== undefined ? x : Math.random() * 100) + 'vw';
+      el.style.top = (Math.random() * -30) + 'vh';
+      el.style.width = (8 + Math.random() * 10) + 'px';
+      el.style.height = (8 + Math.random() * 10) + 'px';
+      el.style.background = ['#e91e63','#2196f3','#4caf50','#ff9800','#9c27b0','#00bcd4'][Math.floor(Math.random()*6)];
+      el.style.opacity = 1;
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+      el.style.zIndex = 15;
+      el.style.pointerEvents = 'none';
+      // animation
+      const duration = 3200 + Math.random()*2200;
+      el.animate([
+        { transform: el.style.transform + ' translateY(0) rotate(0)', opacity: 1 },
+        { transform: el.style.transform + ` translateY(${120 + Math.random()*200}vh) rotate(${720 + Math.random()*720}deg)`, opacity: 0 }
+      ], { duration, easing: 'cubic-bezier(.2,.8,.2,1)'});
+      document.body.appendChild(el);
+      confettiPool.push(el);
+      // schedule removal
+      setTimeout(()=> {
+        try { el.remove(); } catch(e){}
+        const idx = confettiPool.indexOf(el);
+        if (idx >= 0) confettiPool.splice(idx,1);
+      }, duration + 40);
+      return el;
+    }
+
+    // light periodic confetti (keeps it lively without hogging DOM)
+    let periodicConfetti = setInterval(()=> {
+      // create 3-6 pieces but avoid exceeding pool
+      const toCreate = Math.max(0, Math.min(5, Math.floor(Math.random()*4)+1));
+      for (let i=0;i<toCreate;i++) createConfettiPiece(Math.random()*100);
+    }, 2000);
+
+    /***********************
+     * Gift open animation & sequence
+     ***********************/
+    const gift = document.getElementById('gift');
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const sparklesContainer = document.getElementById('sparkles');
+
+    // create sparkle element
+    function spawnSparkle(x, y){
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      sp.style.background = ['#fff59d','#ffd54f','#ffcc80','#ffb3c6'][Math.floor(Math.random()*4)];
+      sp.style.opacity = 0;
+      sp.style.transform = 'scale(.2) translateY(0)';
+      sparklesContainer.appendChild(sp);
+
+      const dx = (Math.random()-0.5) * 160;
+      const dy = -50 - Math.random()*100;
+      const rot = (Math.random()-0.5)*520;
+      sp.animate([
+        { transform: 'scale(.2) translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: `scale(1.1) translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity: 0 }
+      ], { duration: 850 + Math.random()*560, easing: 'cubic-bezier(.2,.9,.2,1)'});
+      setTimeout(()=> sp.remove(), 1600);
+    }
+
+    // create heart float
+    function spawnHeart(x, y){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.transform = 'rotate(-45deg) scale(.2)';
+      document.body.appendChild(h);
+      const dx = (Math.random()-0.5)*120;
+      const dy = -80 - Math.random()*120;
+      h.animate([
+        { transform: 'rotate(-45deg) scale(.2)', opacity: 0 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(-45deg) scale(1)`, opacity: 1 },
+        { transform: `translate(${dx}px, ${dy-40}px) rotate(-45deg) scale(.9)`, opacity: 0.0 }
+      ], { duration: 1600 + Math.random()*600, easing: 'cubic-bezier(.2,.85,.2,1)'});
+      setTimeout(()=> h.remove(), 2200);
+    }
+
+    // open sequence
+    let giftOpenInProgress = false;
+    function openGiftSequence(triggerX){
+      if (giftOpenInProgress) return;
+      giftOpenInProgress = true;
+
+      // visually open the gift
+      gift.classList.add('open');
+
+      // create sparkles for ~900ms
+      const rect = gift.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/3;
+
+      // intensify confetti briefly
+      for (let i=0;i<14;i++){
+        setTimeout(()=> createConfettiPiece( (cx/window.innerWidth)*100 + (Math.random()*8-4) ), Math.random()*260);
+      }
+
+      // spawn sparkles and hearts burst
+      const bursts = 18;
+      for (let i=0;i<bursts;i++){
+        setTimeout(()=> {
+          const rx = rect.left + 20 + Math.random()*(rect.width-40);
+          const ry = rect.top + 6 + Math.random()*40;
+          spawnSparkle(rx - rect.left, ry - rect.top);
+          spawnHeart(rx, ry);
+        }, i * 40);
+      }
+
+      // pulse the gift a bit
+      gift.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.05)' },
+        { transform: 'scale(1)' }
+      ], { duration: 650, easing:'ease-out' });
+
+      // after the show, reveal the love page
+      setTimeout(()=>{
+        // cleanup open UI
+        gift.classList.remove('open');
+        // go to love page
+        showPage('love');
+        giftOpenInProgress = false;
+      }, 1200);
+    }
+
+    // click and keyboard handlers
+    openGiftBtn.addEventListener('click', ()=> openGiftSequence());
+    gift.addEventListener('click', ()=> openGiftSequence());
+    gift.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openGiftSequence();
+      }
+    });
+
+    /***********************
+     * Accessibility tiny fixes
+     ***********************/
+    // Ensure sections have focusable headings for screen readers when switching pages
+    document.querySelectorAll('.page').forEach(page=>{
+      const heading = page.querySelector('h1,h2');
+      if (heading){
+        heading.setAttribute('tabindex','-1');
+      }
+    });
+
+    /***********************
+     * Clean up on unload
+     ***********************/
+    window.addEventListener('beforeunload', ()=> {
+      try { clearInterval(periodicConfetti); } catch(e){}
+    });
+
+    /***********************
+     * Prevent runaway animations in hidden tabs
+     * (reduce CPU usage when tab is backgrounded)
+     ***********************/
+    let lastVisibility = document.visibilityState;
+    document.addEventListener('visibilitychange', ()=>{
+      if (document.visibilityState === 'hidden') {
+        // pause heavy interval
+        try { clearInterval(periodicConfetti); periodicConfetti = null; } catch(e){}
+      } else {
+        if (!periodicConfetti) {
+          periodicConfetti = setInterval(()=> {
+            const toCreate = Math.max(0, Math.min(4, Math.floor(Math.random()*3)+1));
+            for (let i=0;i<toCreate;i++) createConfettiPiece(Math.random()*100);
+          }, 2500);
+        }
+      }
+      lastVisibility = document.visibilityState;
+    });
+
+    /***********************
+     * Minor progressive enhancement:
+     * if JS disabled, pages still show thanks to server-side display rules
+     ***********************/
+    // End of script
+  </script>
+</body>
+</html>
